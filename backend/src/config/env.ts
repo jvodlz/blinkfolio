@@ -16,8 +16,8 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-export function validateEnv(): Env {
-  const result = envSchema.safeParse(process.env);
+export function validateEnv(source: NodeJS.ProcessEnv = process.env): Env {
+  const result = envSchema.safeParse(source);
 
   if (!result.success) {
     const formatted = result.error.issues
