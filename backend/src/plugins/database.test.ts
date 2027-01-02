@@ -55,4 +55,16 @@ describe('databasePlugin: TLS', () => {
 
     await app.close();
   });
+
+  it('connects without TLS, and reads no CA, when off', async () => {
+    const app = await startApp({ DATABASE_URL, DATABASE_SSL: 'off' });
+
+    expect(readFile).not.toHaveBeenCalled();
+    expect(postgres).toHaveBeenCalledWith(
+      DATABASE_URL,
+      expect.objectContaining({ ssl: false })
+    );
+
+    await app.close();
+  });
 });

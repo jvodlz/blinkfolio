@@ -5,6 +5,8 @@ import postgres from 'postgres';
 import type { FastifyInstance } from 'fastify';
 
 async function loadTlsOptions(config: Env) {
+  if (config.DATABASE_SSL === 'off') return false;
+
   const caPath = config.DATABASE_SSL_CA_PATH;
   if (!caPath) {
     throw new Error('DATABASE_SSL_CA_PATH is missing');
