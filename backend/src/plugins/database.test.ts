@@ -68,17 +68,17 @@ describe('databasePlugin: TLS', () => {
     await app.close();
   });
 
-  it('fails startup when the CA file cannot be read', async() => {
+  it('fails startup when the CA file cannot be read', async () => {
     vi.mocked(readFile).mockRejectedValue(new Error('EOENT: no such file'));
 
     await expect(
-        startApp({
-            DATABASE_URL,
-            DATABASE_SSL: 'verify-full',
-            DATABASE_SSL_CA_PATH: CA_PATH
-        }),
+      startApp({
+        DATABASE_URL,
+        DATABASE_SSL: 'verify-full',
+        DATABASE_SSL_CA_PATH: CA_PATH,
+      })
     ).rejects.toThrow('EOENT');
 
     expect(postgres).not.toHaveBeenCalled();
-  })
+  });
 });
